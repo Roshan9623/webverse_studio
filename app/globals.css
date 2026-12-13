@@ -1,4 +1,6 @@
 :root {
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Orbitron', 'Poppins', system-ui, sans-serif;
   --bg: #0b0720;
   --bg2: #120a2e;
   --panel: rgba(255, 255, 255, 0.05);
