@@ -146,3 +146,34 @@ h4.sub { margin: 22px 0 10px; font-size: 15px; }
   .img-f { grid-template-columns: 1fr; }
   .dirty { display: none; }
 }
+
+/* storage */
+.st-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 10px; }
+.st-big { font-family: var(--font-head); font-size: 28px; }
+.st-pct { font-family: var(--font-head); font-size: 22px; font-weight: 700; }
+.st-pct.good { color: var(--ok); } .st-pct.mid { color: #ffd24a; } .st-pct.bad { color: var(--danger); }
+.st-bar { height: 16px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.st-bar i { display: block; height: 100%; border-radius: 999px; transition: width .5s; }
+.st-bar.good i { background: linear-gradient(90deg, #34d399, #22d3ee); }
+.st-bar.mid i { background: linear-gradient(90deg, #fbbf24, #fb923c); }
+.st-bar.bad i { background: linear-gradient(90deg, #fb7185, #ef4444); }
+.st-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+.st-part { display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.st-part small { display: block; color: var(--muted); font-size: 12px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.dot.c1 { background: var(--accent); } .dot.c2 { background: var(--accent2); } .dot.c3 { background: var(--accent3); } .dot.c4 { background: #fbbf24; }
+.st-unused { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.st-check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.img-rows { display: grid; gap: 10px; }
+.img-row { display: grid; grid-template-columns: 22px 96px 1fr auto; gap: 14px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+.img-row.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.img-row img { width: 96px; height: 62px; object-fit: cover; border-radius: 10px; background: rgba(255,255,255,.06); }
+.ir-main { display: grid; gap: 4px; min-width: 0; }
+.ir-main small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ir-use { display: flex; gap: 6px; flex-wrap: wrap; }
+.ir-act { display: flex; gap: 6px; }
+@media (max-width: 900px) {
+  .img-row { grid-template-columns: 22px 70px 1fr; }
+  .img-row img { width: 70px; height: 48px; }
+  .ir-act { grid-column: 2 / -1; }
+}
