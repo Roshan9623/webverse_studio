@@ -5,6 +5,7 @@ import WaButton from '@/components/WaButton';
 import TrackView from '@/components/TrackView';
 import LeadForm from '@/components/LeadForm';
 import SiteCard from '@/components/SiteCard';
+import Gallery from '@/components/Gallery';
 import { getContent } from '@/lib/db';
 import { getBaseUrl } from '@/lib/site';
 import { buildMessages, csv, discountPercent, gradientFor, lines, money, waLink } from '@/lib/util';
@@ -31,7 +32,8 @@ export default async function SiteDetail({ params }) {
   const canRent = site.rentEnabled && site.rentPrice !== '';
   const off = discountPercent(site.oldPrice, site.buyPrice);
   const features = lines(site.features);
-  const gallery = lines(site.gallery);
+  // main image + gallery images ek hi viewer me (duplicate hata ke)
+  const images = [...new Set([site.image, ...lines(site.gallery)].filter(Boolean))];
   const related = websites
     .filter((w) => w.visible && w.id !== site.id && w.category === site.category)
     .slice(0, 3);
@@ -47,25 +49,16 @@ export default async function SiteDetail({ params }) {
 
       <div className="wrap detail">
         <div>
-          <div className="detail-hero">
-            {site.image ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={site.image} alt={site.title} />
-            ) : (
+          <Gallery
+            images={images}
+            title={site.title}
+            fallback={
               <div className="site-ph" style={{ background: gradientFor(site.title) }}>
                 <span>{site.title.slice(0, 1)}</span>
                 <i>{cat?.emoji || '🌐'}</i>
               </div>
-            )}
-          </div>
-          {gallery.length > 0 && (
-            <div className="gallery">
-              {gallery.map((g, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={g} alt={`${site.title} ${i + 1}`} loading="lazy" />
-              ))}
-            </div>
-          )}
+            }
+          />
 
           {site.description && (
             <div className="panel glass">

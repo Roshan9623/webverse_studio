@@ -302,3 +302,43 @@ section { padding: 72px 0; position: relative; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- image gallery (detail page) ---------- */
+.gal-main { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: rgba(0, 0, 0, .35); }
+.gal-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.gal-track::-webkit-scrollbar { display: none; }
+.gal-slide { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; aspect-ratio: 16 / 10; display: block; cursor: zoom-in; background: none; padding: 0; }
+.gal-slide img { width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.gal-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(11, 7, 32, .75); border: 1px solid var(--line); backdrop-filter: blur(6px); font-size: 28px; line-height: 1; display: grid; place-items: center; padding-bottom: 3px; transition: background .2s; z-index: 2; }
+.gal-arrow:hover { background: var(--accent); }
+.gal-arrow.prev { left: 12px; } .gal-arrow.next { right: 12px; }
+.gal-count { position: absolute; top: 12px; right: 12px; padding: 4px 12px; border-radius: 999px; background: rgba(11, 7, 32, .78); border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; pointer-events: none; }
+.gal-zoom { position: absolute; left: 12px; bottom: 12px; padding: 4px 12px; border-radius: 999px; background: rgba(11, 7, 32, .78); border: 1px solid var(--line); font-size: 12px; pointer-events: none; opacity: .9; }
+.gal-thumbs { display: flex; gap: 10px; overflow-x: auto; margin-top: 12px; padding: 4px 2px 8px; scrollbar-width: thin; scrollbar-color: var(--accent2) transparent; }
+.gal-thumb { flex: 0 0 auto; width: 112px; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; border: 2px solid var(--line); opacity: .65; transition: .2s; padding: 0; background: rgba(0, 0, 0, .3); }
+.gal-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.gal-thumb:hover { opacity: 1; }
+.gal-thumb.on { border-color: var(--accent); opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+
+.lb { position: fixed; inset: 0; z-index: 200; background: rgba(5, 3, 18, .96); display: grid; grid-template-rows: 1fr auto; padding: 56px 16px 14px; animation: lbIn .2s ease; }
+@keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+.lb-stage { display: grid; place-items: center; min-height: 0; touch-action: pan-y; }
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; user-select: none; -webkit-user-drag: none; }
+.lb-close { position: absolute; top: 12px; right: 14px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .12); font-size: 20px; display: grid; place-items: center; z-index: 3; }
+.lb-close:hover { background: var(--danger); }
+.lb-count { position: absolute; top: 20px; left: 18px; font-weight: 600; font-size: 14px; color: var(--muted); }
+.lb-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, .12); font-size: 34px; line-height: 1; display: grid; place-items: center; padding-bottom: 4px; z-index: 3; }
+.lb-arrow:hover { background: var(--accent); }
+.lb-arrow.prev { left: 14px; } .lb-arrow.next { right: 14px; }
+.lb-thumbs { display: flex; gap: 8px; justify-content: center; overflow-x: auto; padding: 12px 0 2px; }
+.lb-thumbs .gal-thumb { width: 84px; }
+
+@media (max-width: 760px) {
+  .gal-arrow { width: 36px; height: 36px; font-size: 24px; }
+  .gal-arrow.prev { left: 8px; } .gal-arrow.next { right: 8px; }
+  .gal-thumb { width: 88px; }
+  .lb { padding: 56px 8px 10px; }
+  .lb-arrow { width: 42px; height: 42px; font-size: 28px; }
+  .lb-arrow.prev { left: 6px; } .lb-arrow.next { right: 6px; }
+  .lb-thumbs { justify-content: flex-start; }
+}
