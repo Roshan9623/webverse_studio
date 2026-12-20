@@ -103,7 +103,7 @@ section { padding: 72px 0; position: relative; }
 
 /* ---------- hero ---------- */
 .hero { padding: 90px 0 70px; overflow: hidden; }
-.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; align-items: center; }
 .badge { display: inline-block; padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--panel2); border: 1px solid var(--line); margin-bottom: 20px; }
 .hero h1 { font-family: var(--font-head); font-size: clamp(34px, 6vw, 68px); line-height: 1.08; font-weight: 900; }
 .hero h1 .grad { display: block; }
@@ -217,7 +217,7 @@ section { padding: 72px 0; position: relative; }
 .page-top { padding: 44px 0 10px; }
 .crumbs { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 .crumbs a:hover { color: var(--accent); }
-.detail { display: grid; grid-template-columns: 1.3fr .7fr; gap: 32px; align-items: start; padding-top: 14px; }
+.detail { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 32px; align-items: start; padding-top: 14px; }
 .detail-hero { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 10; }
 .detail-hero img, .detail-hero .site-ph { width: 100%; height: 100%; object-fit: cover; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
@@ -256,7 +256,7 @@ section { padding: 72px 0; position: relative; }
 .policy-list a:hover { border-color: var(--accent); }
 
 /* ---------- contact / forms ---------- */
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .lead-form { padding: 26px; display: grid; gap: 12px; }
 .lead-form.done { text-align: center; justify-items: center; }
 .form-err { color: var(--danger); font-size: 14px; }
@@ -283,7 +283,7 @@ section { padding: 72px 0; position: relative; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
-  .hero-grid, .detail, .contact-grid { grid-template-columns: 1fr; }
+  .hero-grid, .detail, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-art { height: 340px; order: -1; }
   .buy-box { position: static; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -342,3 +342,9 @@ section { padding: 72px 0; position: relative; }
   .lb-arrow.prev { left: 6px; } .lb-arrow.next { right: 6px; }
   .lb-thumbs { justify-content: flex-start; }
 }
+
+/* Grid ke bachche apni content ki chaudai se column ko phailne na dein (mobile pe page zoom-out hone ka bug) */
+.hero-grid > *, .detail > *, .contact-grid > * { min-width: 0; }
+.gal { min-width: 0; max-width: 100%; }
+.gal-main, .gal-track { min-width: 0; max-width: 100%; }
+.gal-slide img { max-width: 100%; }
